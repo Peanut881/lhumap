@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>龍華科技大學｜3D 智慧校園 V16</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>龍華科技大學 <span>3D 智慧校園 V16</span></h1>
+    <span class="tag">互動漫遊與街景整合 V16｜空拍／地面漫遊 · 建築入口互動 · 樓層導覽 · 360° 全景上傳</span>
+  </header>
+  <main>
+    <aside>
+      <div class="view-switcher">
+        <button id="aerialModeBtn" class="active">🛰️ 空拍 3D 視角</button>
+        <button id="groundModeBtn">🚶 地面漫遊 (WASD)</button>
+      </div>
+      <label for="search">搜尋大樓</label>
+      <input id="search" placeholder="例如 L、圖書館、管理學院" autocomplete="off">
+      <div class="buttons">
+        <button id="campusBtn">全校地圖</button>
+        <button id="resetBtn">重設視角</button>
+      </div>
+      <div id="buildings" class="building-list"></div>
+      <div class="nav-links">
+        <a href="/streetview.html" class="nav-btn">🌐 360° 街景導覽</a>
+        <a href="/panorama-admin.html" class="nav-btn">📷 上傳 360° 全景</a>
+        <a href="/admin.html" class="nav-btn">🛠️ 樓層空間管理</a>
+      </div>
+      <label for="roomSearch">搜尋教室／空間</label>
+      <input id="roomSearch" placeholder="例如 U315">
+      <div id="roomResults"></div>
+      <label for="routeStart">示範導航起點</label>
+      <select id="routeStart"></select>
+      <label for="routeEnd">示範導航終點</label>
+      <select id="routeEnd"></select>
+      <div class="buttons">
+        <button id="routeBtn">計算示範路線</button>
+        <button id="clearRoute">清除路線</button>
+      </div>
+      <div id="routeResult" class="notice"></div>
+      <button id="exportBtn" class="export">匯出建築清單 CSV</button>
+      <hr>
+      <section id="details">
+        <h2>選擇建築</h2>
+        <p>點擊左側建築名稱、3D 建築，或切換至地面視角走到大門前互動。</p>
+      </section>
+      <section id="indoor" hidden>
+        <label for="floor">室內樓層導覽</label>
+        <select id="floor"></select>
+        <div id="floorRooms" class="room-cards"></div>
+        <p class="notice">室內配置支援透過「樓層空間管理」逐步擴充各棟樓層與教室。</p>
+      </section>
+      <p class="source">官方校園圖：<a href="https://www.lhu.edu.tw/p/405-1000-8629%2Cc955.php?Lang=zh-tw" target="_blank" rel="noopener">龍華科技大學校園平面圖</a></p>
+    </aside>
+    <section id="view">
+      <div id="loading">載入 3D 場景中…</div>
+      <div id="crosshair" hidden>+</div>
+      <div id="entrancePrompt" hidden>
+        <span id="entranceText">靠近大樓入口</span>
+        <button id="entranceEnterBtn">點擊進入大樓 (E)</button>
+      </div>
+      <div id="hint">空拍模式：左鍵旋轉 · 滾輪縮放 · 右鍵平移 · 點擊建築</div>
+      <div id="mode">空拍 3D 視角</div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
